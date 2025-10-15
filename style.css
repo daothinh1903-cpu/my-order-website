@@ -1,0 +1,293 @@
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.product-container {
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 1000px;
+    margin: 20px auto;
+    background-color: white;
+    padding: 20px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    border-radius: 8px;
+}
+
+.product-images {
+    flex: 1;
+    min-width: 350px;
+    padding-right: 20px;
+    box-sizing: border-box;
+}
+
+#main-image {
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    border-radius: 8px;
+    border: 1px solid #eee;
+}
+
+.thumbnail-images {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.thumbnail {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    cursor: pointer;
+    border: 2px solid transparent;
+    border-radius: 4px;
+    transition: border-color 0.3s;
+}
+
+.thumbnail.active, .thumbnail:hover {
+    border-color: #007bff;
+}
+
+.product-details {
+    flex: 1;
+    min-width: 350px;
+    padding-left: 20px;
+    box-sizing: border-box;
+}
+
+.rating {
+    color: #f8b400;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.product-title {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin: 10px 0 20px 0;
+    color: #333;
+}
+
+.price {
+    display: flex;
+    align-items: baseline;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.current-price {
+    font-size: 32px;
+    font-weight: 700;
+    color: #007bff;
+}
+
+.original-price {
+    font-size: 18px;
+    color: #999;
+    text-decoration: line-through;
+}
+
+.discount-badge {
+    background-color: #007bff;
+    color: white;
+    padding: 5px 10px;
+    font-size: 14px;
+    border-radius: 4px;
+    font-weight: 700;
+}
+
+.options {
+    margin-top: 20px;
+    margin-bottom: 30px;
+}
+
+.options label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 700;
+    color: #555;
+    font-size: 15px;
+}
+
+.option-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.option-btn {
+    padding: 10px 15px;
+    border: 1px solid #ccc;
+    background-color: #fff;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+
+.option-btn:hover {
+    border-color: #007bff;
+}
+
+.option-btn.selected {
+    background-color: #333;
+    color: white;
+    border-color: #333;
+}
+
+.customer-form-container {
+    max-width: 1000px;
+    margin: 30px auto;
+    background-color: white;
+    padding: 30px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    border-radius: 8px;
+}
+
+.customer-form-container h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #333;
+    font-size: 24px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 700;
+    color: #555;
+    font-size: 15px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 16px;
+}
+
+.form-group input:focus {
+    border-color: #007bff;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 15px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.submit-btn:hover {
+    background-color: #0056b3;
+}
+
+/* PHẦN CSS CHO GIAO DIỆN LỰA CHỌN 2FA */
+.verification-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.verification-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.verification-option:has(input:checked) {
+    border-color: #007bff;
+    background-color: #f0f8ff;
+}
+
+.verification-option .option-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.verification-option .option-text span {
+    color: #555;
+    font-size: 14px;
+}
+
+
+@media (max-width: 768px) {
+    .product-container {
+        flex-direction: column;
+        padding: 15px;
+    }
+    .product-images, .product-details {
+        min-width: unset;
+        padding-right: 0;
+        padding-left: 0;
+    }
+    .product-details {
+        margin-top: 20px;
+    }
+    .product-title {
+        font-size: 20px;
+    }
+    .current-price {
+        font-size: 28px;
+    }
+    .customer-form-container {
+        padding: 20px;
+    }
+}/* THÊM VÀO CUỐI FILE STYLE.CSS */
+
+/* Định dạng cho nút khi đang tải */
+.submit-btn.loading {
+    position: relative;
+    color: transparent; /* Ẩn chữ đi */
+    cursor: wait; /* Biểu tượng con trỏ chờ */
+}
+
+/* Tạo vòng xoay bằng pseudo-element ::after */
+.submit-btn.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin-top: -10px; /* (chiều cao / 2) */
+    margin-left: -10px; /* (chiều rộng / 2) */
+    
+    border: 3px solid rgba(255, 255, 255, 0.5);
+    border-top-color: #fff;
+    border-radius: 50%;
+    
+    animation: spin 0.8s linear infinite;
+}
+
+/* Định nghĩa animation xoay */
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
